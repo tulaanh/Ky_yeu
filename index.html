@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiệp Mời Kỷ Yếu — Đỗ Anh Tú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="fonts-loading">
+  <!-- Full-screen ambient particles & confetti canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background floating decorative shapes -->
+  <div class="bg-orbit" aria-hidden="true">
+    <span class="bg-star s1">✦</span>
+    <span class="bg-star s2">✧</span>
+    <span class="bg-star s3">✦</span>
+    <span class="bg-star s4">✧</span>
+    <span class="bg-star s5">✦</span>
+    <span class="bg-star s6">✧</span>
+  </div>
+
+  <!-- Floating Sound Toggle -->
+  <button id="sound-toggle" class="sound-btn" type="button" aria-label="Bật/Tắt nhạc nền" title="Bật/Tắt nhạc nền và hiệu ứng">
+    <span class="sound-icon" id="sound-icon">🔊</span>
+    <span class="sound-label" id="sound-label">Nhạc nền</span>
+  </button>
+
+  <!-- ACT 1: Interactive Envelope Intro Overlay -->
+  <section id="envelope-overlay" class="envelope-overlay" aria-label="Mở thiệp mời">
+    <div class="envelope-scene">
+      <p class="envelope-hint">Bạn có một lá thư kỷ yếu đặc biệt 💌</p>
+
+      <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Bấm để mở thiệp mời">
+        <div class="envelope-back"></div>
+
+        <!-- Mini card peeking out when opened -->
+        <div class="envelope-letter-peek">
+          <div class="peek-stripes">
+            <div class="peek-paper">
+              <span class="peek-label">Thân mời</span>
+              <strong id="envelope-guest-name" class="peek-name">Đỗ Anh Tú</strong>
+              <span class="peek-sub">GRADUATE ✦ 09.01</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope-front">
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom"></div>
+          <div class="envelope-recipient-tag">
+            <span class="tag-prefix">Gửi tới:</span>
+            <span id="envelope-tag-name" class="tag-name">Đỗ Anh Tú</span>
+          </div>
+        </div>
+
+        <!-- 3D Top Flap -->
+        <div class="envelope-flap">
+          <div class="flap-face"></div>
+          <div class="envelope-seal" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="seal-bow">
+              <path d="M32 32 C22 18, 8 18, 12 30 C15 39, 26 36, 32 32 Z" fill="#1F33B5"/>
+              <path d="M32 32 C42 18, 56 18, 52 30 C49 39, 38 36, 32 32 Z" fill="#1F33B5"/>
+              <path d="M30 33 L21 52 L27 49 L32 35 Z" fill="#182894"/>
+              <path d="M34 33 L43 52 L37 49 L32 35 Z" fill="#182894"/>
+              <circle cx="32" cy="32" r="5" fill="#FDE058" stroke="#1F33B5" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-card-btn" class="open-cta-btn" type="button">
+        <span>Mở thiệp ngay</span>
+        <span class="cta-sparkle">✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ACT 2 & 3: Main Animated Invitation Stage -->
+  <div id="fit-scaler" class="fit-scaler">
+    <main id="card-stage" class="card-stage is-hidden">
+    <div id="card-3d-wrapper" class="card-3d-wrapper">
+      <article id="invitation-card" class="invitation-card" aria-label="Thiệp mời kỷ yếu">
+        <!-- Striped Butter-Yellow Frame + Dynamic Sheen -->
+        <div class="card-sheen" aria-hidden="true"></div>
+
+        <!-- Scalloped Paper Inner Card -->
+        <div class="scallop-frame">
+          <div class="paper-surface">
+            <!-- Top Cobalt Hand-Drawn Bows & Ribbons -->
+            <svg class="ribbon-svg ribbon-left" viewBox="0 0 210 250" fill="none" aria-hidden="true">
+              <g class="bow-sway-left">
+                <!-- Left bow loops -->
+                <path d="M56 32 C34 10, 14 14, 17 34 C19 48, 42 42, 56 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
+                <path d="M56 32 C76 12, 95 16, 92 34 C90 47, 68 41, 56 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
+                <!-- Knot -->
+                <circle cx="56" cy="32" r="5.5" fill="#1F33B5"/>
+                <!-- Long trailing left ribbon -->
+                <path d="M51 36 C32 76, 18 134, 24 238 L33 226 L41 238 C37 148, 43 86, 56 38 Z" fill="#1F33B5"/>
+                <!-- Top swooping ribbon toward center -->
+                <path d="M60 32 C98 22, 134 40, 178 24 L170 30 L177 35 C134 48, 96 31, 59 38 Z" fill="#1F33B5"/>
+              </g>
+            </svg>
+
+            <svg class="ribbon-svg ribbon-right" viewBox="0 0 210 250" fill="none" aria-hidden="true">
+              <g class="bow-sway-right">
+                <!-- Right bow loops -->
+                <path d="M154 32 C134 12, 115 16, 118 34 C120 47, 142 41, 154 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
+                <path d="M154 32 C176 10, 196 14, 193 34 C191 48, 168 42, 154 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
+                <!-- Knot -->
+                <circle cx="154" cy="32" r="5.5" fill="#1F33B5"/>
+                <!-- Long trailing right ribbon -->
+                <path d="M159 36 C178 76, 192 134, 186 238 L177 226 L169 238 C173 148, 167 86, 154 38 Z" fill="#1F33B5"/>
+                <!-- Top swooping ribbon toward center -->
+                <path d="M150 32 C112 22, 76 40, 32 24 L40 30 L33 35 C76 48, 114 31, 151 38 Z" fill="#1F33B5"/>
+              </g>
+            </svg>
+
+            <!-- Twinkling Cobalt 4-Point Sparkles, Rings & Dots -->
+            <div class="doodles-layer" aria-hidden="true">
+              <svg class="doodle d1" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
+              <svg class="doodle d2" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="1.6" fill="#1F33B5"/></svg>
+              <svg class="doodle d3" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
+              <svg class="doodle d4" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <svg class="doodle d5" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
+              <svg class="doodle d6" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
+              <svg class="doodle d7" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <svg class="doodle d8" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span class="dot-ring dr1"></span>
+              <span class="dot-ring dr2"></span>
+              <span class="dot-ring dr3"></span>
+              <span class="dot-ring dr4"></span>
+              <span class="dot-solid ds1"></span>
+              <span class="dot-solid ds2"></span>
+              <span class="dot-solid ds3"></span>
+              <span class="dot-solid ds4"></span>
+              <span class="dot-solid ds5"></span>
+            </div>
+
+            <!-- Header Section -->
+            <header class="card-header reveal-item" style="--delay: 0.1s">
+              <p class="invite-prefix">Thân mời</p>
+              <h1 id="guest-name" class="guest-name">Đỗ Anh Tú</h1>
+              <p class="invite-subtitle">đến dự kỷ yếu của bọn ún hảy</p>
+            </header>
+
+            <!-- Childhood Cutout Photos Stage -->
+            <section class="photos-row reveal-item" style="--delay: 0.25s" aria-label="Ảnh kỷ niệm">
+              <button type="button" class="photo-sticker sticker-left" data-sticker="left" title="Bấm vào bé để tung pháo sao ✨">
+                <img src="assets/girl-left.png" alt="Bé gái mặc áo hồng tạo dáng chữ V" class="cutout-img" draggable="false">
+                <span class="sticker-badge" aria-hidden="true">✌🏻✨</span>
+              </button>
+              <button type="button" class="photo-sticker sticker-right" data-sticker="right" title="Bấm vào bé để tung pháo sao ✨">
+                <img src="assets/girl-right.png" alt="Bé gái đeo kính nơ đỏ tạo dáng chữ V" class="cutout-img" draggable="false">
+                <span class="sticker-badge" aria-hidden="true">🎀🕶️</span>
+              </button>
+            </section>
+
+            <!-- Playful Collage Banner: G R A D U A T E -->
+            <section class="graduate-banner reveal-item" style="--delay: 0.42s" aria-label="GRADUATE">
+              <button type="button" class="grad-tile blue t1" style="--rot: -7deg; --i: 0">G</button>
+              <button type="button" class="grad-tile yellow t2" style="--rot: 5deg; --i: 1">R</button>
+              <button type="button" class="grad-tile blue t3" style="--rot: -4deg; --i: 2">A</button>
+              <button type="button" class="grad-tile yellow t4 grad-gap" style="--rot: 7deg; --i: 3">D</button>
+              <button type="button" class="grad-tile yellow t5" style="--rot: -5deg; --i: 4">U</button>
+              <button type="button" class="grad-tile blue t6 grad-gap" style="--rot: 4deg; --i: 5">A</button>
+              <button type="button" class="grad-tile yellow t7" style="--rot: -6deg; --i: 6">T</button>
+              <button type="button" class="grad-tile blue t8" style="--rot: 6deg; --i: 7">e</button>
+            </section>
+
+            <!-- Event Details Grid -->
+            <footer class="details-grid reveal-item" style="--delay: 0.58s">
+              <div class="date-col">
+                <span class="date-day">09</span>
+                <span class="date-month">tháng 1</span>
+              </div>
+
+              <div class="dashed-divider" aria-hidden="true"></div>
+
+              <div class="info-col">
+                <p class="event-time">10:00 - 11:00</p>
+                <p class="event-place">Trường PTDT Nội Trú Hà Nội</p>
+                <p class="event-address">105, thôn Đồng Tiến, xã Suối Hai, TP Hà Nội</p>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ACT 3: Compact Live Countdown Bar -->
+    <section class="interactive-dock reveal-item" style="--delay: 0.72s" aria-label="Đếm ngược">
+      <div class="countdown-bar" aria-label="Đếm ngược đến ngày kỷ yếu">
+        <span class="countdown-title">⏳ Đếm ngược tới ngày vui</span>
+        <div class="countdown-units">
+          <div class="cd-box"><span id="cd-days">00</span><small>Ngày</small></div>
+          <div class="cd-box"><span id="cd-hours">00</span><small>Giờ</small></div>
+          <div class="cd-box"><span id="cd-mins">00</span><small>Phút</small></div>
+          <div class="cd-box"><span id="cd-secs">00</span><small>Giây</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <!-- Local Background Music Audio -->
+  <audio id="bgm-audio" src="assets/bgm.m4a" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
