@@ -32,25 +32,29 @@ section{padding:64px 22px;position:relative}
 .lace>.pan{background:#fff;padding:26px 22px;outline:1px dashed var(--line);outline-offset:-9px;text-align:center}
 
 /* ---------- Envelope screen ---------- */
-#env{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;background:#f5eef0 radial-gradient(circle at 50% 40%,#fff 0,transparent 60%);--r:0px;transition:opacity .6s}
-#env::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle at 30px 30px,transparent 10px,#efdbe1 11px,transparent 12px) 0 0/60px 60px,radial-gradient(circle at 0 0,transparent 10px,#efdbe1 11px,transparent 12px) 0 0/60px 60px}
+#env{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;background:radial-gradient(ellipse 80% 60% at 50% 42%,#fffafb 0,#fbeef2 45%,#f3d9e1 100%);--r:0px;transition:opacity .6s}
+#env::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .78 0 0 0 0 .83 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#env::after{content:"";position:absolute;inset:14px;pointer-events:none;border:1px solid rgba(201,121,143,.35);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.6),inset 0 0 0 5px rgba(201,121,143,.18)}
 #env.hole{-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 2px));mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 2px))}
 #env.gone{opacity:0;pointer-events:none}
 #to{position:relative;font:italic 600 22px var(--serif);color:var(--deep);text-align:center}
 .eb{position:relative;width:min(84vw,340px);aspect-ratio:10/7;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .eb>*{position:absolute}
-.back{inset:0;background:#e9a2b7;border-radius:8px;box-shadow:0 18px 40px rgba(155,58,90,.25)}
+.back{inset:0;background:linear-gradient(#e2a0b3,#eab2c2);border-radius:8px;box-shadow:0 18px 40px rgba(155,58,90,.22),0 2px 6px rgba(155,58,90,.12)}
+.front,.ff{background-blend-mode:multiply}
 .letter{left:6%;right:6%;top:6%;height:84%;z-index:2;background:#fffdfd linear-gradient(#fff,#fdf3f6);border-radius:4px;padding:9% 6% 0;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .letter b{display:block;font:400 clamp(28px,8.5vw,38px)/1.1 var(--script);color:var(--deep)}
 .letter small{display:block;margin-top:6px;font:italic 600 15px var(--serif);color:#9a6a7a}
 .letter i{display:block;width:40%;height:1px;margin:10px auto 0;background:var(--line)}
-.front{inset:0;z-index:3;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#f9d3de,#f2b8c8);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.front{inset:0;z-index:3;border-radius:8px;overflow:hidden;background:var(--grain),linear-gradient(165deg,#fde6ec,#f6cdd8 55%,#f1bccb);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
 .shine{position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg)}
 .flap{left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
 .flap>span{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.ff{background:linear-gradient(#fadbe4,#f1b4c5)}
+.ff{background:var(--grain),linear-gradient(#fff0f4,#f8d6df 60%,#f2c2cf)}
+.eb{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .8 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .flap>.fb{background:linear-gradient(#dc8aa3,#e9a7ba);transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.seal{left:50%;top:60%;z-index:5;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#dd7f96,#a8405e 70%);color:#fde8ee;font:400 22px var(--script);box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 4px rgba(255,255,255,.18)}
+.seal{left:50%;top:60%;z-index:5;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:52% 47% 50% 46%/47% 52% 46% 51%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#e994ab,#c25a78 45%,#9a3858 80%);box-shadow:0 3px 8px rgba(120,30,60,.35),inset 0 0 0 5px rgba(150,45,80,.35),inset 0 0 0 6px rgba(255,255,255,.18),inset 0 -4px 6px rgba(80,15,40,.3)}
+.seal svg{width:58%;height:58%;fill:#b14c6b;filter:drop-shadow(0 -1px 0 rgba(255,255,255,.4)) drop-shadow(0 1px 0 rgba(90,20,45,.45))}
 .tap{position:relative;font:italic 600 18px var(--serif);color:#9a6a7a}
 
 /* ---------- Hero stage ---------- */
@@ -178,7 +182,7 @@ footer small{display:block;margin-top:22px;font:italic 500 14px var(--serif);opa
     <span class="letter" id="letter"><b data-k="name"></b><small>Graduation Invitation</small><i></i></span>
     <span class="front"><span class="shine" id="shine"></span></span>
     <span class="flap" id="flap"><span class="ff"></span><span class="fb"></span></span>
-    <span class="seal" id="seal" data-k="ini"></span>
+    <span class="seal" id="seal"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)"><g id="sp"><path d="M0-3C-4-6-5-12 0-14 5-12 4-6 0-3Z"/></g><use href="#sp" transform="rotate(72)"/><use href="#sp" transform="rotate(144)"/><use href="#sp" transform="rotate(216)"/><use href="#sp" transform="rotate(288)"/><circle r="2.6"/></g></svg></span>
   </button>
   <p class="tap" id="tap">Chạm để mở thiệp</p>
 </div>
