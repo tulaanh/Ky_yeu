@@ -95,9 +95,15 @@ section{padding:64px 22px;position:relative}
 
 /* ---------- Photo ---------- */
 #photo{background:#fff7f9;padding-top:40px;text-align:center}
-.frame{position:relative;width:78%;margin:0 auto;aspect-ratio:3/4;border-radius:999px 999px 26px 26px;border:7px solid #fff;box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(155,58,90,.2);overflow:hidden;background:linear-gradient(160deg,#fbe3ea,#f3bfcd)}
-.frame img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;display:block}
-.frame .ph0{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--deep);font:italic 600 17px var(--serif)}
+.duo{display:flex;justify-content:center;align-items:flex-end;padding:64px 0 0}
+.pol{position:relative;margin:0;width:47%;background:#fff;padding:7px 7px 26px;border-radius:999px 999px 14px 14px;box-shadow:0 0 0 1px var(--line),0 14px 28px rgba(155,58,90,.22)}
+.pol:first-child{transform:rotate(-4deg);margin-right:-3%;z-index:1}
+.pol:last-child{transform:rotate(4deg);margin-bottom:-18px}
+.pw{position:relative}
+.pic{overflow:hidden;border-radius:999px 999px 8px 8px;background:linear-gradient(160deg,#fde8ee,#f3bfcd)}
+.pic img{display:block;width:100%;height:auto}
+.capw{position:absolute;z-index:2;pointer-events:none}
+.capw svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 4px rgba(60,30,50,.25))}
 .garland{display:block;width:96%;margin:-46px auto 0;position:relative;z-index:2;overflow:visible}
 .quote{max-width:340px;margin:22px auto 0;font:italic 500 20px/1.5 var(--serif);color:#7d4258}
 
@@ -237,12 +243,7 @@ footer small{display:block;margin-top:22px;font:italic 500 14px var(--serif);opa
 
   <!-- Portrait -->
   <section id="photo">
-    <div class="frame" id="frame">
-      <div class="ph0">
-        <svg width="70" height="58" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 46v22c0 8 14 14 30 14s30-6 30-14V46L60 58z" fill="#c9798f"/><path d="M60 18 116 40 60 62 4 40z" fill="#9b3a5a"/></svg>
-        <span>Ảnh của bạn sẽ ở đây</span>
-      </div>
-    </div>
+    <div class="duo" id="duo"></div>
     <svg class="garland" id="garland" viewBox="0 0 300 70" aria-hidden="true"></svg>
     <p class="quote" id="quote" data-k="quote"></p>
   </section>
@@ -327,7 +328,11 @@ const CONFIG = {
   phone: '0912 345 678',
   message: 'Sự hiện diện của bạn là món quà ý nghĩa nhất đối với mình!',
   quote: 'Ba năm thanh xuân khép lại, cảm ơn vì đã cùng mình đi qua những ngày đẹp nhất.',
-  photo: '',                    // ví dụ 'photo.jpg'
+  // Ảnh + vị trí mũ: x = tâm ngang, y = đáy mũ (đường chân tóc), w = độ rộng mũ, r = độ nghiêng; x/y/w tính theo % khung ảnh
+  photos: [
+    { src: 'assets/be-1.png', cap: { x: 51, y: 13, w: 92, r: -8 } },
+    { src: 'assets/be-2.png', cap: { x: 50, y: 27, w: 100, r: 7 } }
+  ],
   music: '',                    // ví dụ 'music.mp3'
   form: { url: '', name: '', attend: '', msg: '' },  // link Google Form + số entry
   guests: { 'minh-chau': 'Minh Châu', 'bao-ngoc': 'Bảo Ngọc' },  // link: ...#minh-chau
@@ -404,14 +409,9 @@ for (let i = 0; i < 13; i++) {
 $('#garland').innerHTML = gl;
 $('#bq').innerHTML = `<path d="M44 96 50 60M56 96 50 60M50 96V60" stroke="#5f8a4e" stroke-width="3"/><path d="M38 70h24l-6 10H44z" fill="#fbd3de"/>` + bush(50, 42, 30, 14);
 
-/* ---------- Photo ---------- */
-let parallax = () => {};
-if (CONFIG.photo) {
-  const im = new Image();
-  im.alt = 'Ảnh ' + CONFIG.name;
-  im.onload = () => { $('#frame').replaceChildren(im); parallax(im); };
-  im.src = CONFIG.photo;
-}
+/* ---------- Photos with graduation caps ---------- */
+const CAP = `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M30 46v22c0 8 14 14 30 14s30-6 30-14V46L60 58z" fill="#3f4451"/><path d="M60 18 116 40 60 62 4 40z" fill="#555b6a" stroke="#7a8090" stroke-width="1.5"/><path d="M60 40 96 50" fill="none" stroke="#e48aa5" stroke-width="2.5"/><circle cx="60" cy="40" r="3.5" fill="#e48aa5"/><g class="tas"><path d="M96 50v26" fill="none" stroke="#e48aa5" stroke-width="2.5"/><path d="M92 74h8l2 16h-12z" fill="#e48aa5"/></g></svg>`;
+$('#duo').innerHTML = CONFIG.photos.map((p, i) => `<figure class="pol"><div class="pw"><div class="pic"><img src="${p.src}" alt="Ảnh lúc nhỏ ${i + 1}"></div><span class="capw" style="left:${p.cap.x}%;top:${p.cap.y}%;width:${p.cap.w}%;transform:translate(-50%,-82%) rotate(${p.cap.r}deg)">${CAP}</span></div></figure>`).join('');
 
 /* ---------- Music ---------- */
 const au = $('#bgm'), mb = $('#mb');
@@ -686,15 +686,26 @@ if (MOTION) {
     G.to('#tassel', { rotation: 8, svgOrigin: '96 50', duration: 1.8, delay: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   });
 
-  G.set('#frame', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 26px 26px)' });
+  const pols = $$('#duo .pol');
+  G.set(pols, { rotation: 0, y: 40, opacity: 0 });
+  G.set('#duo .pic', { clipPath: 'inset(100% 0% 0% 0%)' });
+  G.set('#duo .capw svg', { y: -170, rotation: -35, opacity: 0 });
   G.set('#garland .lf, #garland .rs', { scale: 0, transformOrigin: '50% 50%' });
   G.set('#quote', { opacity: 0, y: 20 });
-  once('#frame', () => {
-    G.to('#frame', { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 26px 26px)', duration: 1.4, ease: 'expo.out', clearProps: 'clipPath' });
-    G.from('#frame .ph0', { scale: 1.2, opacity: 0, duration: 1.4, ease: 'power3.out' });
-    G.to('#garland .lf', { scale: 1, duration: .5, ease: 'back.out(2.5)', stagger: .008, delay: .6 });
-    G.to('#garland .rs', { scale: 1, duration: .6, ease: 'back.out(3)', stagger: .025, delay: .9 });
-    G.to('#quote', { opacity: 1, y: 0, duration: .9, delay: 1.2, ease: 'power3.out' });
+  once('#duo', () => {
+    const tl = G.timeline();
+    pols.forEach((p, i) => {
+      const t = i * .22;
+      tl.to(p, { y: 0, opacity: 1, rotation: i ? 4 : -4, duration: .9, ease: 'back.out(1.6)' }, t)
+        .to(p.querySelector('.pic'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out', clearProps: 'clipPath' }, t + .1)
+        .to(p.querySelector('.capw svg'), { opacity: 1, duration: .2 }, 1 + i * .25)
+        .to(p.querySelector('.capw svg'), { y: 0, rotation: 0, duration: .75, ease: 'back.out(2.4)' }, 1 + i * .25)
+        .fromTo(p.querySelector('.tas'), { rotation: 35 }, { rotation: -6, svgOrigin: '96 50', duration: 1.5, ease: 'elastic.out(1.3,.3)' }, 1.5 + i * .25);
+    });
+    tl.to('#garland .lf', { scale: 1, duration: .5, ease: 'back.out(2.5)', stagger: .008 }, .6)
+      .to('#garland .rs', { scale: 1, duration: .6, ease: 'back.out(3)', stagger: .025 }, .9)
+      .to('#quote', { opacity: 1, y: 0, duration: .9, ease: 'power3.out' }, 1.6)
+      .add(() => G.to('#duo .tas', { rotation: 7, svgOrigin: '96 50', duration: 1.7, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: .4 }));
   }, 'top 75%');
 
   G.set('#bq', { scale: 0, rotation: -25, transformOrigin: '50% 100%' });
@@ -704,10 +715,6 @@ if (MOTION) {
   once('#fc', () => G.to('#form .row', { opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .1 }));
 
   G.to('.spk', { scale: .3, opacity: .2, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: { each: .4, from: 'random' } });
-
-  parallax = im => {
-    G.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#frame', start: 'top bottom', end: 'bottom top', scrub: true } });
-  };
 }
 
 function openCard() {
