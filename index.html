@@ -1,215 +1,764 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thiệp Mời Kỷ Yếu — Đỗ Anh Tú</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp tốt nghiệp</title>
+<meta name="claude:search" content="Thiệp mời tốt nghiệp online phong cách công chúa cổ tích màu hồng. Người nhận chạm để mở phong bì, rèm sân khấu kéo ra, tên hiện như đang viết tay, rồi cuộn xem ngày giờ, địa điểm, nút chỉ đường và form xác nhận tham dự, với cánh hoa rơi. Còn gọi là thiệp kỷ yếu, graduation invitation, thiệp mời lễ tốt nghiệp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rose:#9b3a5a;--ink:#5a2236;--deep:#8b2f50;--pink:#f6c9d6;--blush:#fbe6ec;--line:#e9c3cf;--script:'Great Vibes',cursive;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:500 18px/1.55 var(--serif);overflow-x:clip;background:#f3e4e8 radial-gradient(circle at 20px 20px,#ecd3db 2px,transparent 2.5px) 0 0/40px 40px}
+body.locked{overflow:hidden}
+main{max-width:480px;margin:0 auto;background:#fff;box-shadow:0 0 60px rgba(155,58,90,.18);overflow:hidden}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.s{font:400 clamp(46px,13vw,58px)/1.15 var(--script);color:var(--deep);text-align:center;margin-bottom:22px}
+.ln{width:fit-content;margin:0 auto -.2em;padding:0 .3em .2em}
+section{padding:64px 22px;position:relative}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 28px;border:0;border-radius:999px;background:var(--rose);color:#fff;font:600 18px var(--serif);text-decoration:none;cursor:pointer;box-shadow:0 6px 16px rgba(155,58,90,.28);transition:transform .2s ease,box-shadow .2s ease}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out 2s infinite}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(155,58,90,.32)}
+.btn:active{transform:scale(.97)}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f08cab;outline-offset:3px}
+
+/* Lace card: scalloped dotted edge around a white panel */
+.lace{position:relative;padding:8px;background:radial-gradient(circle,#fff 6px,transparent 6.6px) 0 0/16px 16px;filter:drop-shadow(0 8px 18px rgba(155,58,90,.16))}
+.lace>.pan{background:#fff;padding:26px 22px;outline:1px dashed var(--line);outline-offset:-9px;text-align:center}
+
+/* ---------- Envelope screen ---------- */
+#env{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;background:#f5eef0 radial-gradient(circle at 50% 40%,#fff 0,transparent 60%);--r:0px;transition:opacity .6s}
+#env::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle at 30px 30px,transparent 10px,#efdbe1 11px,transparent 12px) 0 0/60px 60px,radial-gradient(circle at 0 0,transparent 10px,#efdbe1 11px,transparent 12px) 0 0/60px 60px}
+#env.hole{-webkit-mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 2px));mask:radial-gradient(circle at 50% 46%,transparent var(--r),#000 calc(var(--r) + 2px))}
+#env.gone{opacity:0;pointer-events:none}
+#to{position:relative;font:italic 600 22px var(--serif);color:var(--deep);text-align:center}
+.eb{position:relative;width:min(84vw,340px);aspect-ratio:10/7;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.eb>*{position:absolute}
+.back{inset:0;background:#e9a2b7;border-radius:8px;box-shadow:0 18px 40px rgba(155,58,90,.25)}
+.letter{left:6%;right:6%;top:6%;height:84%;z-index:2;background:#fffdfd linear-gradient(#fff,#fdf3f6);border-radius:4px;padding:9% 6% 0;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.letter b{display:block;font:400 clamp(28px,8.5vw,38px)/1.1 var(--script);color:var(--deep)}
+.letter small{display:block;margin-top:6px;font:italic 600 15px var(--serif);color:#9a6a7a}
+.letter i{display:block;width:40%;height:1px;margin:10px auto 0;background:var(--line)}
+.front{inset:0;z-index:3;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#f9d3de,#f2b8c8);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.shine{position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg)}
+.flap{left:0;right:0;top:0;height:60%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
+.flap>span{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ff{background:linear-gradient(#fadbe4,#f1b4c5)}
+.flap>.fb{background:linear-gradient(#dc8aa3,#e9a7ba);transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.seal{left:50%;top:60%;z-index:5;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#dd7f96,#a8405e 70%);color:#fde8ee;font:400 22px var(--script);box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 4px rgba(255,255,255,.18)}
+.tap{position:relative;font:italic 600 18px var(--serif);color:#9a6a7a}
+
+/* ---------- Hero stage ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#f7d3de,#fdeef2 42%,#f6d2dc 78%,#f0bfcd);overflow:hidden;padding:0}
+.rays{position:absolute;left:-50%;right:-50%;top:-10%;height:120%;transform-origin:50% 0;background:repeating-conic-gradient(from 150deg at 50% 0,rgba(255,255,255,.75) 0 2.5deg,transparent 2.5deg 8deg);-webkit-mask:radial-gradient(ellipse at 50% 0,#000 20%,transparent 65%);mask:radial-gradient(ellipse at 50% 0,#000 20%,transparent 65%);opacity:.6;will-change:transform,opacity}
+.cur{position:absolute;top:0;height:84%;width:51%;z-index:3;display:flex;will-change:transform}
+.cur.l{left:0}
+.cur.r{right:0;transform:scaleX(-1)}
+.fold{flex:1 0 0;height:100%;transform-origin:0 0;transform:translateX(calc(var(--i) * -72%)) scaleX(.6);background:linear-gradient(90deg,#d97898 0,#ea9fb5 8%,#f1b2c3 22%,#fde4eb 46%,#f5c1cf 66%,#e48ea8 100%);position:relative;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fold::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:16px;background:radial-gradient(circle at 50% 0,#fff 0 6px,transparent 6.5px) 0 0/16px 16px repeat-x}
+.tie{position:absolute;z-index:2;left:0;top:58%;width:34%;height:14px;border-radius:0 8px 8px 0;background:linear-gradient(#c45578,#9b3a5a);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.tie::after{content:"";position:absolute;right:-4px;top:6px;width:10px;height:34px;border-radius:3px 3px 6px 6px;background:repeating-linear-gradient(90deg,#c45578 0 2px,#e48aa5 2px 3px)}
+.val{position:absolute;top:0;left:0;right:0;height:48px;z-index:4;background:radial-gradient(circle at 50% 0,#e48aa5 0 19px,#f3b4c6 20px 21px,transparent 22px) 0 12px/42px 42px repeat-x,linear-gradient(#d9789a,#e48aa5) 0 0/100% 14px no-repeat;will-change:transform}
+.ht{position:relative;z-index:2;padding:96px 16% 0;text-align:center;color:var(--deep)}
+.kick{font:italic 600 17px/1.4 var(--serif)}
+.nm{font:400 clamp(44px,12.5vw,62px)/1.15 var(--script);margin:6px 0 4px}
+.sub{font:italic 500 18px var(--serif);color:#9a5a70}
+.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin:22px auto 18px;max-width:300px;font:600 19px var(--serif)}
+.date>span:first-child{text-align:right;padding-right:14px}
+.date>span:last-child{text-align:left;padding-left:14px}
+.dd{position:relative;padding:0 14px;line-height:1}
+.dd .bar{position:absolute;top:0;bottom:0;width:1.5px;background:currentColor;transform-origin:50% 100%}
+.dd .bar:first-child{left:0}.dd .bar:last-child{right:0}
+.dd small{display:block;font:italic 600 14px var(--serif);margin-bottom:2px}
+.dd b{font:700 40px/1 var(--serif)}
+.lbl{font:400 34px/1.15 var(--script)}
+.val2{font:700 26px var(--serif);margin-bottom:8px}
+.ht .sch{font:700 20px/1.3 var(--serif)}
+.ht .adr{font:500 16px var(--serif);color:#9a5a70}
+.stage{position:relative;z-index:2;display:block;width:100%;height:auto;margin-top:18px}
+.down{position:absolute;z-index:5;left:50%;bottom:14px;width:46px;height:46px;margin-left:-23px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(155,58,90,.25)}
+
+/* ---------- Contact ---------- */
+#contact{background:linear-gradient(#fbe3ea,#fdf0f4)}
+#contact .lace>.pan{background:#fff7f9;text-align:left;padding:30px 24px}
+.cap{position:absolute;right:-6px;top:-38px;width:118px;transform:rotate(12deg);z-index:2;overflow:visible}
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ph i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
+.ph small{display:block;font:italic 600 15px var(--serif);color:#9a6a7a}
+.ph a{font:700 24px var(--serif);text-decoration:none;color:var(--deep)}
+.msg{font:italic 500 18px/1.5 var(--serif);text-align:center;color:#7d4258}
+
+/* ---------- Photo ---------- */
+#photo{background:#fff7f9;padding-top:40px;text-align:center}
+.frame{position:relative;width:78%;margin:0 auto;aspect-ratio:3/4;border-radius:999px 999px 26px 26px;border:7px solid #fff;box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(155,58,90,.2);overflow:hidden;background:linear-gradient(160deg,#fbe3ea,#f3bfcd)}
+.frame img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;display:block}
+.frame .ph0{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--deep);font:italic 600 17px var(--serif)}
+.garland{display:block;width:96%;margin:-46px auto 0;position:relative;z-index:2;overflow:visible}
+.quote{max-width:340px;margin:22px auto 0;font:italic 500 20px/1.5 var(--serif);color:#7d4258}
+
+/* ---------- Location ---------- */
+#loc{background:#fbf5f2}
+#loc .lace{max-width:380px;margin:0 auto}
+#loc h3{font:700 23px/1.3 var(--serif);color:var(--deep)}
+#loc .adr{font:500 16px var(--serif);color:#8a6070;margin:4px 0 16px}
+#loc .tm{font:700 30px var(--serif);color:var(--deep);margin-top:18px}
+#loc .dt{font:600 19px var(--serif)}
+.bq{position:absolute;right:-14px;bottom:-30px;width:96px;z-index:2;overflow:visible}
+
+/* ---------- RSVP ---------- */
+#rsvp{background:linear-gradient(#fbf5f2,#fbe3ea)}
+.fc{background:#fff;border-radius:20px;padding:24px 22px;box-shadow:0 12px 30px rgba(155,58,90,.15);max-width:400px;margin:0 auto}
+.fc .t{display:block;font:600 18px var(--serif);margin:0 0 6px}
+.fc input[type=text],.fc textarea{width:100%;font:500 16px var(--serif);font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fffafb;margin-bottom:18px;transition:border-color .2s,box-shadow .2s}
+.fc input[type=text]:focus,.fc textarea:focus{border-color:#e39ab1;box-shadow:0 0 0 4px rgba(240,140,171,.18);outline:0}
+.fc textarea{min-height:96px;resize:vertical}
+.ch{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;margin-bottom:10px;border:1px solid transparent;border-radius:12px;background:var(--blush);cursor:pointer;font:600 17px var(--serif);transition:background .2s,border-color .2s,transform .15s}
+.ch:active{transform:scale(.98)}
+.ch input{width:20px;height:20px;accent-color:var(--rose);margin:0}
+.ch:has(input:checked){background:var(--pink);border-color:#e39ab1}
+.chs{margin-bottom:18px}
+.fc .btn{width:100%}
+.err{color:#b3264f;font:italic 600 16px var(--serif);min-height:1.5em;margin:-6px 0 8px}
+.note{font:italic 500 15px var(--serif);color:#8a6070;text-align:center;margin-top:12px}
+#res{text-align:center}
+#res p{font:italic 600 20px/1.5 var(--serif);color:var(--deep);margin-bottom:16px}
+.heart{display:block;width:54px;margin:0 auto 10px}
+.link{background:none;border:0;color:var(--deep);font:italic 600 16px var(--serif);text-decoration:underline;cursor:pointer;margin-top:12px;min-height:44px}
+
+/* ---------- Footer ---------- */
+footer{position:relative;background:var(--rose);color:#fde8ee;text-align:center;padding:48px 22px 40px;overflow:hidden}
+footer h2{font:400 clamp(44px,12vw,54px)/1.15 var(--script)}
+footer p{font:italic 500 17px var(--serif);margin-top:6px}
+footer small{display:block;margin-top:22px;font:italic 500 14px var(--serif);opacity:.8}
+.spk{position:absolute;width:14px;height:14px;opacity:.8}
+
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
+#pen{position:fixed;z-index:12;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;opacity:0;filter:drop-shadow(0 0 6px #fff)}
+#mb{position:fixed;z-index:9;right:max(14px,calc(50% - 226px));bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--rose);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(155,58,90,.3)}
+#mb.on svg{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
 </head>
-<body class="fonts-loading">
-  <!-- Full-screen ambient particles & confetti canvas -->
-  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+<body class="locked">
 
-  <!-- Background floating decorative shapes -->
-  <div class="bg-orbit" aria-hidden="true">
-    <span class="bg-star s1">✦</span>
-    <span class="bg-star s2">✧</span>
-    <span class="bg-star s3">✦</span>
-    <span class="bg-star s4">✧</span>
-    <span class="bg-star s5">✦</span>
-    <span class="bg-star s6">✧</span>
-  </div>
+<!-- Shared shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rose" viewBox="-10 -10 20 20">
+      <circle r="9.5" fill="#f4a3bb"/>
+      <circle r="6.5" fill="#f7b9cb"/>
+      <path d="M0-6.5a6.5 6.5 0 1 1-5.6 3.2M0-3.4a3.4 3.4 0 1 1-2.9 1.7M0-1a1 1 0 1 1-.9.5" fill="none" stroke="#d9668a" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="rose2" viewBox="-10 -10 20 20">
+      <circle r="9.5" fill="#fbd3de"/>
+      <path d="M0-6.5a6.5 6.5 0 1 1-5.6 3.2M0-3.4a3.4 3.4 0 1 1-2.9 1.7" fill="none" stroke="#e98fab" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="star" viewBox="-10 -10 20 20">
+      <path d="M0-10C1 -3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#fff"/>
+    </symbol>
+    <path id="bal" d="M-6 0H6V4H3C3 8 2 9 2 12C2 18 7 26 7 36C7 42 3 44 3 46H6V54H-6V46H-3C-3 44-7 42-7 36C-7 26-2 18-2 12C-2 9-3 8-3 4H-6Z"/>
+    <linearGradient id="stone" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fbf6f7"/><stop offset="1" stop-color="#eadde1"/></linearGradient>
+  </defs>
+</svg>
 
-  <!-- Floating Sound Toggle -->
-  <button id="sound-toggle" class="sound-btn" type="button" aria-label="Bật/Tắt nhạc nền" title="Bật/Tắt nhạc nền và hiệu ứng">
-    <span class="sound-icon" id="sound-icon">🔊</span>
-    <span class="sound-label" id="sound-label">Nhạc nền</span>
+<div id="env" role="dialog" aria-label="Phong bì thiệp mời">
+  <p id="to">Gửi bạn thân mến</p>
+  <button class="eb" id="eb" aria-label="Mở thiệp">
+    <span class="back"></span>
+    <span class="letter" id="letter"><b data-k="name"></b><small>Graduation Invitation</small><i></i></span>
+    <span class="front"><span class="shine" id="shine"></span></span>
+    <span class="flap" id="flap"><span class="ff"></span><span class="fb"></span></span>
+    <span class="seal" id="seal" data-k="ini"></span>
   </button>
+  <p class="tap" id="tap">Chạm để mở thiệp</p>
+</div>
 
-  <!-- ACT 1: Interactive Envelope Intro Overlay -->
-  <section id="envelope-overlay" class="envelope-overlay" aria-label="Mở thiệp mời">
-    <div class="envelope-scene">
-      <p class="envelope-hint">Bạn có một lá thư kỷ yếu đặc biệt 💌</p>
+<main>
+  <!-- Fairy-tale stage -->
+  <section class="hero" id="top">
+    <div class="rays" id="rays"></div>
+    <div class="cur l"><i class="tie"></i></div><div class="cur r"><i class="tie"></i></div>
+    <div class="val" id="val"></div>
+    <div class="ht">
+      <p class="kick" id="kick">Trân trọng kính mời bạn đến dự lễ tốt nghiệp của</p>
+      <h1 class="nm" id="nm" data-k="name"></h1>
+      <p class="sub" data-k="sub"></p>
+      <div class="date"><span data-k="wd"></span><span class="dd"><i class="bar"></i><small data-k="month"></small><b data-k="day"></b><i class="bar"></i></span><span data-k="year"></span></div>
+      <p class="lbl">Giờ</p>
+      <p class="val2" data-k="time"></p>
+      <p class="lbl">Địa điểm</p>
+      <p class="sch" data-k="school"></p>
+      <p class="adr" data-k="address"></p>
+    </div>
+    <svg class="stage" viewBox="0 0 400 262" aria-hidden="true">
+      <g id="rail">
+        <rect x="0" y="246" width="400" height="16" fill="#fff6f8"/>
+        <rect x="0" y="244" width="400" height="3" fill="#ead9de"/>
+        <g fill="url(#stone)" stroke="#e3d0d6" stroke-width="1">
+          <rect x="88" y="166" width="224" height="11" rx="3"/>
+          <g id="bals"></g>
+          <rect x="88" y="232" width="224" height="12" rx="2"/>
+        </g>
+      </g>
+      <g id="pedL" fill="url(#stone)" stroke="#e3d0d6" stroke-width="1"></g>
+      <g id="pedR" fill="url(#stone)" stroke="#e3d0d6" stroke-width="1"></g>
+      <g id="bushL"></g><g id="bushR"></g>
+    </svg>
+    <button class="down" id="down" aria-label="Cuộn xuống">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg>
+    </button>
+  </section>
 
-      <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Bấm để mở thiệp mời">
-        <div class="envelope-back"></div>
-
-        <!-- Mini card peeking out when opened -->
-        <div class="envelope-letter-peek">
-          <div class="peek-stripes">
-            <div class="peek-paper">
-              <span class="peek-label">Thân mời</span>
-              <strong id="envelope-guest-name" class="peek-name">Đỗ Anh Tú</strong>
-              <span class="peek-sub">GRADUATE ✦ 09.01</span>
-            </div>
-          </div>
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="s">Contact me</h2>
+    <div class="lace" id="laceC">
+      <svg class="cap" id="cap" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M30 46v22c0 8 14 14 30 14s30-6 30-14V46L60 58z" fill="#4a4f5c"/>
+        <path d="M60 18 116 40 60 62 4 40z" fill="#5b6170" stroke="#7a8090" stroke-width="1.5"/>
+        <path d="M60 40 96 50" fill="none" stroke="#e48aa5" stroke-width="2.5"/>
+        <circle cx="60" cy="40" r="3.5" fill="#e48aa5"/>
+        <g id="tassel"><path d="M96 50v26" fill="none" stroke="#e48aa5" stroke-width="2.5"/><path d="M92 74h8l2 16h-12z" fill="#e48aa5"/></g>
+      </svg>
+      <div class="pan">
+        <div class="ph">
+          <i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i>
+          <div><small>Liên hệ</small><a id="tel" href="#" data-k="phone"></a></div>
         </div>
-
-        <div class="envelope-front">
-          <div class="envelope-pocket-left"></div>
-          <div class="envelope-pocket-right"></div>
-          <div class="envelope-pocket-bottom"></div>
-          <div class="envelope-recipient-tag">
-            <span class="tag-prefix">Gửi tới:</span>
-            <span id="envelope-tag-name" class="tag-name">Đỗ Anh Tú</span>
-          </div>
-        </div>
-
-        <!-- 3D Top Flap -->
-        <div class="envelope-flap">
-          <div class="flap-face"></div>
-          <div class="envelope-seal" aria-hidden="true">
-            <svg viewBox="0 0 64 64" class="seal-bow">
-              <path d="M32 32 C22 18, 8 18, 12 30 C15 39, 26 36, 32 32 Z" fill="#1F33B5"/>
-              <path d="M32 32 C42 18, 56 18, 52 30 C49 39, 38 36, 32 32 Z" fill="#1F33B5"/>
-              <path d="M30 33 L21 52 L27 49 L32 35 Z" fill="#182894"/>
-              <path d="M34 33 L43 52 L37 49 L32 35 Z" fill="#182894"/>
-              <circle cx="32" cy="32" r="5" fill="#FDE058" stroke="#1F33B5" stroke-width="2.5"/>
-            </svg>
-          </div>
-        </div>
+        <p class="msg" data-k="message"></p>
       </div>
-
-      <button id="open-card-btn" class="open-cta-btn" type="button">
-        <span>Mở thiệp ngay</span>
-        <span class="cta-sparkle">✨</span>
-      </button>
     </div>
   </section>
 
-  <!-- ACT 2 & 3: Main Animated Invitation Stage -->
-  <div id="fit-scaler" class="fit-scaler">
-    <main id="card-stage" class="card-stage is-hidden">
-    <div id="card-3d-wrapper" class="card-3d-wrapper">
-      <article id="invitation-card" class="invitation-card" aria-label="Thiệp mời kỷ yếu">
-        <!-- Striped Butter-Yellow Frame + Dynamic Sheen -->
-        <div class="card-sheen" aria-hidden="true"></div>
-
-        <!-- Scalloped Paper Inner Card -->
-        <div class="scallop-frame">
-          <div class="paper-surface">
-            <!-- Top Cobalt Hand-Drawn Bows & Ribbons -->
-            <svg class="ribbon-svg ribbon-left" viewBox="0 0 210 250" fill="none" aria-hidden="true">
-              <g class="bow-sway-left">
-                <!-- Left bow loops -->
-                <path d="M56 32 C34 10, 14 14, 17 34 C19 48, 42 42, 56 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
-                <path d="M56 32 C76 12, 95 16, 92 34 C90 47, 68 41, 56 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
-                <!-- Knot -->
-                <circle cx="56" cy="32" r="5.5" fill="#1F33B5"/>
-                <!-- Long trailing left ribbon -->
-                <path d="M51 36 C32 76, 18 134, 24 238 L33 226 L41 238 C37 148, 43 86, 56 38 Z" fill="#1F33B5"/>
-                <!-- Top swooping ribbon toward center -->
-                <path d="M60 32 C98 22, 134 40, 178 24 L170 30 L177 35 C134 48, 96 31, 59 38 Z" fill="#1F33B5"/>
-              </g>
-            </svg>
-
-            <svg class="ribbon-svg ribbon-right" viewBox="0 0 210 250" fill="none" aria-hidden="true">
-              <g class="bow-sway-right">
-                <!-- Right bow loops -->
-                <path d="M154 32 C134 12, 115 16, 118 34 C120 47, 142 41, 154 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
-                <path d="M154 32 C176 10, 196 14, 193 34 C191 48, 168 42, 154 32 Z" stroke="#1F33B5" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(31,51,181,0.08)"/>
-                <!-- Knot -->
-                <circle cx="154" cy="32" r="5.5" fill="#1F33B5"/>
-                <!-- Long trailing right ribbon -->
-                <path d="M159 36 C178 76, 192 134, 186 238 L177 226 L169 238 C173 148, 167 86, 154 38 Z" fill="#1F33B5"/>
-                <!-- Top swooping ribbon toward center -->
-                <path d="M150 32 C112 22, 76 40, 32 24 L40 30 L33 35 C76 48, 114 31, 151 38 Z" fill="#1F33B5"/>
-              </g>
-            </svg>
-
-            <!-- Twinkling Cobalt 4-Point Sparkles, Rings & Dots -->
-            <div class="doodles-layer" aria-hidden="true">
-              <svg class="doodle d1" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
-              <svg class="doodle d2" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="1.6" fill="#1F33B5"/></svg>
-              <svg class="doodle d3" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
-              <svg class="doodle d4" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/></svg>
-              <svg class="doodle d5" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
-              <svg class="doodle d6" viewBox="0 0 32 32"><path d="M16 2 Q17 15 30 16 Q17 17 16 30 Q15 17 2 16 Q15 15 16 2 Z" fill="none" stroke="#1F33B5" stroke-width="2.2" stroke-linejoin="round"/></svg>
-              <svg class="doodle d7" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/></svg>
-              <svg class="doodle d8" viewBox="0 0 28 28"><path d="M14 2 L14 9 M14 19 L14 26 M2 14 L9 14 M19 14 L26 14" stroke="#1F33B5" stroke-width="2.2" stroke-linecap="round"/></svg>
-              <span class="dot-ring dr1"></span>
-              <span class="dot-ring dr2"></span>
-              <span class="dot-ring dr3"></span>
-              <span class="dot-ring dr4"></span>
-              <span class="dot-solid ds1"></span>
-              <span class="dot-solid ds2"></span>
-              <span class="dot-solid ds3"></span>
-              <span class="dot-solid ds4"></span>
-              <span class="dot-solid ds5"></span>
-            </div>
-
-            <!-- Header Section -->
-            <header class="card-header reveal-item" style="--delay: 0.1s">
-              <p class="invite-prefix">Thân mời</p>
-              <h1 id="guest-name" class="guest-name">Đỗ Anh Tú</h1>
-              <p class="invite-subtitle">đến dự kỷ yếu của bọn ún hảy</p>
-            </header>
-
-            <!-- Childhood Cutout Photos Stage -->
-            <section class="photos-row reveal-item" style="--delay: 0.25s" aria-label="Ảnh kỷ niệm">
-              <button type="button" class="photo-sticker sticker-left" data-sticker="left" title="Bấm vào bé để tung pháo sao ✨">
-                <img src="assets/girl-left.png" alt="Bé gái mặc áo hồng tạo dáng chữ V" class="cutout-img" draggable="false">
-                <span class="sticker-badge" aria-hidden="true">✌🏻✨</span>
-              </button>
-              <button type="button" class="photo-sticker sticker-right" data-sticker="right" title="Bấm vào bé để tung pháo sao ✨">
-                <img src="assets/girl-right.png" alt="Bé gái đeo kính nơ đỏ tạo dáng chữ V" class="cutout-img" draggable="false">
-                <span class="sticker-badge" aria-hidden="true">🎀🕶️</span>
-              </button>
-            </section>
-
-            <!-- Playful Collage Banner: G R A D U A T E -->
-            <section class="graduate-banner reveal-item" style="--delay: 0.42s" aria-label="GRADUATE">
-              <button type="button" class="grad-tile blue t1" style="--rot: -7deg; --i: 0">G</button>
-              <button type="button" class="grad-tile yellow t2" style="--rot: 5deg; --i: 1">R</button>
-              <button type="button" class="grad-tile blue t3" style="--rot: -4deg; --i: 2">A</button>
-              <button type="button" class="grad-tile yellow t4 grad-gap" style="--rot: 7deg; --i: 3">D</button>
-              <button type="button" class="grad-tile yellow t5" style="--rot: -5deg; --i: 4">U</button>
-              <button type="button" class="grad-tile blue t6 grad-gap" style="--rot: 4deg; --i: 5">A</button>
-              <button type="button" class="grad-tile yellow t7" style="--rot: -6deg; --i: 6">T</button>
-              <button type="button" class="grad-tile blue t8" style="--rot: 6deg; --i: 7">e</button>
-            </section>
-
-            <!-- Event Details Grid -->
-            <footer class="details-grid reveal-item" style="--delay: 0.58s">
-              <div class="date-col">
-                <span class="date-day">09</span>
-                <span class="date-month">tháng 1</span>
-              </div>
-
-              <div class="dashed-divider" aria-hidden="true"></div>
-
-              <div class="info-col">
-                <p class="event-time">10:00 - 11:00</p>
-                <p class="event-place">Trường PTDT Nội Trú Hà Nội</p>
-                <p class="event-address">105, thôn Đồng Tiến, xã Suối Hai, TP Hà Nội</p>
-              </div>
-            </footer>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- ACT 3: Compact Live Countdown Bar -->
-    <section class="interactive-dock reveal-item" style="--delay: 0.72s" aria-label="Đếm ngược">
-      <div class="countdown-bar" aria-label="Đếm ngược đến ngày kỷ yếu">
-        <span class="countdown-title">⏳ Đếm ngược tới ngày vui</span>
-        <div class="countdown-units">
-          <div class="cd-box"><span id="cd-days">00</span><small>Ngày</small></div>
-          <div class="cd-box"><span id="cd-hours">00</span><small>Giờ</small></div>
-          <div class="cd-box"><span id="cd-mins">00</span><small>Phút</small></div>
-          <div class="cd-box"><span id="cd-secs">00</span><small>Giây</small></div>
-        </div>
+  <!-- Portrait -->
+  <section id="photo">
+    <div class="frame" id="frame">
+      <div class="ph0">
+        <svg width="70" height="58" viewBox="0 0 120 100" aria-hidden="true"><path d="M30 46v22c0 8 14 14 30 14s30-6 30-14V46L60 58z" fill="#c9798f"/><path d="M60 18 116 40 60 62 4 40z" fill="#9b3a5a"/></svg>
+        <span>Ảnh của bạn sẽ ở đây</span>
       </div>
-    </section>
-  </main>
-  </div>
+    </div>
+    <svg class="garland" id="garland" viewBox="0 0 300 70" aria-hidden="true"></svg>
+    <p class="quote" id="quote" data-k="quote"></p>
+  </section>
 
-  <!-- Local Background Music Audio -->
-  <audio id="bgm-audio" src="assets/bgm.m4a" loop preload="auto"></audio>
+  <!-- Location -->
+  <section id="loc">
+    <h2 class="s">Location Guide</h2>
+    <div class="lace" id="laceL">
+      <div class="pan">
+        <h3 data-k="school"></h3>
+        <p class="adr" data-k="address"></p>
+        <a class="btn" id="map" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          Chỉ đường
+        </a>
+        <p class="tm" data-k="time"></p>
+        <p class="dt" data-k="full"></p>
+      </div>
+      <svg class="bq" id="bq" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <!-- RSVP -->
+  <section id="rsvp">
+    <h2 class="s">Xác nhận tham dự</h2>
+    <div class="fc" id="fc">
+      <form id="form" novalidate>
+        <div class="row"><label class="t" for="rName">Tên của bạn</label>
+        <input type="text" id="rName" name="name" autocomplete="name" placeholder="Nhập tên của bạn"></div>
+        <div class="row"><p class="t" style="margin-bottom:8px">Bạn sẽ đến tham dự chứ?</p>
+        <div class="chs">
+          <label class="ch"><input type="radio" id="rYes" name="attend" value="yes"> Tất nhiên rồi!</label>
+          <label class="ch"><input type="radio" id="rNo" name="attend" value="no"> Mình bận mất rồi!</label>
+        </div></div>
+        <div class="row"><label class="t" for="rMsg">Gửi lời nhắn đến mình nha</label>
+        <textarea id="rMsg" name="msg" placeholder="Lời chúc, lời nhắn…"></textarea></div>
+        <p class="err" id="err" aria-live="polite"></p>
+        <div class="row"><button class="btn" id="send" type="submit">Xác nhận</button></div>
+      </form>
+      <div id="res" hidden>
+        <svg class="heart" id="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 10.6 19.7C5.4 15 2 11.9 2 8.1 2 5 4.4 2.6 7.5 2.6c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1C19.6 2.6 22 5 22 8.1c0 3.8-3.4 6.9-8.6 11.6z" fill="#e05a85"/></svg>
+        <p id="resT"></p>
+        <a class="btn" id="gf" href="#" target="_blank" rel="noopener" hidden>Mở Google Form để gửi</a>
+        <p class="note" id="resN"></p>
+        <button class="link" id="again" type="button">Sửa lại câu trả lời</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <svg class="spk" style="left:12%;top:22%" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="spk" style="right:14%;top:30%" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="spk" style="left:22%;bottom:30%" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="spk" style="right:24%;bottom:24%" aria-hidden="true"><use href="#star"/></svg>
+    <h2 id="bye">Hẹn gặp bạn nhé!</h2>
+    <p>Sự có mặt của bạn sẽ làm ngày ấy trọn vẹn hơn.</p>
+    <small>Thông tin trong thiệp đang là thông tin mẫu.</small>
+  </footer>
+</main>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<svg id="pen" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C1 -3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#fff"/><circle r="2.5" fill="#ffd6e2"/></svg>
+<button id="mb" hidden aria-label="Bật hoặc tắt nhạc">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.53 0 1.02.17 1.5.45V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.53 0 1.02.17 1.5.45V6.3l-9 1.65z"/></svg>
+</button>
+<audio id="bgm" loop preload="none"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+{
+/* ===== Sửa thông tin thiệp ở đây ===== */
+const CONFIG = {
+  name: 'Nguyễn Minh Anh',
+  sub: 'Khóa 2024 – 2027',
+  school: 'Trường THPT Ánh Dương',
+  address: '123 đường Hoa Sữa, Hà Nội',
+  date: '2027-05-28',           // năm-tháng-ngày
+  time: '08:30',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng%20THPT%20%C3%81nh%20D%C6%B0%C6%A1ng%20H%C3%A0%20N%E1%BB%99i',
+  phone: '0912 345 678',
+  message: 'Sự hiện diện của bạn là món quà ý nghĩa nhất đối với mình!',
+  quote: 'Ba năm thanh xuân khép lại, cảm ơn vì đã cùng mình đi qua những ngày đẹp nhất.',
+  photo: '',                    // ví dụ 'photo.jpg'
+  music: '',                    // ví dụ 'music.mp3'
+  form: { url: '', name: '', attend: '', msg: '' },  // link Google Form + số entry
+  guests: { 'minh-chau': 'Minh Châu', 'bao-ngoc': 'Bảo Ngọc' },  // link: ...#minh-chau
+  motion: true                  // true: luôn chạy animation, kể cả khi máy bật "giảm chuyển động"
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pad = n => String(n).padStart(2, '0');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = window.gsap;
+const DPR = Math.min(devicePixelRatio || 1, 1.5);
+const MOTION = !!G && (CONFIG.motion || !RM);
+const WD = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+
+/* ---------- Fill text ---------- */
+const [y, m, d] = CONFIG.date.split('-').map(Number);
+const wd = WD[new Date(y, m - 1, d).getDay()];
+const words = CONFIG.name.trim().split(/\s+/);
+const vals = {
+  name: CONFIG.name, sub: CONFIG.sub, school: CONFIG.school, address: CONFIG.address,
+  time: CONFIG.time, phone: CONFIG.phone, message: CONFIG.message, quote: CONFIG.quote,
+  wd, day: pad(d), month: 'Tháng ' + pad(m), year: String(y),
+  full: `${wd}, ${pad(d)}/${pad(m)}/${y}`,
+  ini: words.slice(-2).map(w => w[0]).join('').toUpperCase()
+};
+$$('[data-k]').forEach(e => { e.textContent = vals[e.dataset.k] ?? ''; });
+$('#tel').href = 'tel:' + CONFIG.phone.replace(/\s/g, '');
+$('#map').href = CONFIG.mapsUrl;
+
+/* ---------- Guest name from #hash ---------- */
+function guest() {
+  let h = '';
+  try { h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (e) {}
+  const g = h ? (CONFIG.guests[h] || h.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ')) : '';
+  $('#to').textContent = g ? 'Gửi ' + g : 'Gửi bạn thân mến';
+  const n = $('#rName');
+  if (g && !n.value) n.value = g;
+}
+guest();
+addEventListener('hashchange', guest);
+
+/* ---------- Drawing: curtains, balusters, pedestals, roses ---------- */
+$$('.cur').forEach(c => {
+  c.insertAdjacentHTML('afterbegin', Array.from({ length: 8 }, (_, i) => `<span class="fold" style="--i:${i}"></span>`).join(''));
+});
+const leafC = ['#5f8a4e', '#77a061', '#4f7a42'];
+function bush(cx, cy, R, n, flat) {
+  let lv = '', rs = '';
+  for (let i = 0; i < n; i++) {
+    const r = R * Math.sqrt((i + .5) / n), a = i * 2.39996;
+    const x = cx + r * Math.cos(a), yy = cy + r * Math.sin(a) * (flat || .85);
+    lv += `<circle class="lf" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${(R * .27).toFixed(1)}" fill="${leafC[i % 3]}"/>`;
+    if (i % 2 === 0) {
+      const w = R * (i % 4 ? .34 : .42);
+      rs += `<use class="rs" href="#${i % 6 ? 'rose' : 'rose2'}" x="${(x - w / 2).toFixed(1)}" y="${(yy - w / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}"/>`;
+    }
+  }
+  return lv + rs;
+}
+let bals = '';
+for (let x = 100; x <= 300; x += 20) bals += `<use href="#bal" x="${x}" y="178"/>`;
+$('#bals').innerHTML = bals;
+const ped = cx => `<rect x="${cx - 39}" y="140" width="78" height="10" rx="2"/><rect x="${cx - 33}" y="150" width="66" height="84"/><rect x="${cx - 25}" y="160" width="50" height="64" fill="none"/><rect x="${cx - 39}" y="234" width="78" height="12" rx="2"/><path transform="translate(${cx} 100)" d="M-24 0H24L19 7C19 21 10 31 6 34H10V40H-10V34H-6C-10 31-19 21-19 7Z"/>`;
+$('#pedL').innerHTML = ped(55);
+$('#pedR').innerHTML = ped(345);
+$('#bushL').innerHTML = bush(55, 70, 42, 36);
+$('#bushR').innerHTML = bush(345, 70, 42, 36);
+let gl = '';
+for (let i = 0; i < 13; i++) {
+  const x = 14 + i * 22.5, yy = 38 - Math.sin(i / 12 * Math.PI) * 8;
+  gl += bush(x, yy, 22, 10, .55);
+}
+$('#garland').innerHTML = gl;
+$('#bq').innerHTML = `<path d="M44 96 50 60M56 96 50 60M50 96V60" stroke="#5f8a4e" stroke-width="3"/><path d="M38 70h24l-6 10H44z" fill="#fbd3de"/>` + bush(50, 42, 30, 14);
+
+/* ---------- Photo ---------- */
+let parallax = () => {};
+if (CONFIG.photo) {
+  const im = new Image();
+  im.alt = 'Ảnh ' + CONFIG.name;
+  im.onload = () => { $('#frame').replaceChildren(im); parallax(im); };
+  im.src = CONFIG.photo;
+}
+
+/* ---------- Music ---------- */
+const au = $('#bgm'), mb = $('#mb');
+if (CONFIG.music) au.src = CONFIG.music;
+function play() {
+  if (!CONFIG.music) return;
+  au.volume = MOTION ? 0 : 1;
+  au.play().then(() => {
+    mb.hidden = false; mb.classList.add('on');
+    if (MOTION) G.to(au, { volume: 1, duration: 2.5, ease: 'power1.in' });
+  }).catch(() => {});
+}
+mb.addEventListener('click', () => {
+  if (au.paused) au.play().then(() => mb.classList.add('on')).catch(() => {});
+  else { au.pause(); mb.classList.remove('on'); }
+});
+
+/* ---------- Falling petals (canvas) ---------- */
+const petals = (() => {
+  const cv = $('#petals');
+  if (RM && !CONFIG.motion) return { burst() {} };
+  const cx = cv.getContext('2d');
+  const COLS = [['#f7c3d1', '#e98aa8'], ['#fbd7e0', '#f2a5bc'], ['#f4a9bf', '#dc6f93']];
+  // Pre-render petal sprites: front + darker back for each color
+  const sprite = (c1, c2, dark) => {
+    const s = document.createElement('canvas'); s.width = s.height = 64;
+    const g = s.getContext('2d');
+    g.translate(32, 32); g.scale(26, 30);
+    g.beginPath();
+    g.moveTo(0, -.7);
+    g.bezierCurveTo(.25, -1.05, .95, -.95, .85, -.2);
+    g.bezierCurveTo(.75, .45, .25, .85, 0, 1);
+    g.bezierCurveTo(-.25, .85, -.75, .45, -.85, -.2);
+    g.bezierCurveTo(-.95, -.95, -.25, -1.05, 0, -.7);
+    g.closePath();
+    const gr = g.createLinearGradient(0, -1, 0, 1);
+    gr.addColorStop(0, dark ? c2 : c1); gr.addColorStop(1, dark ? '#c75a80' : c2);
+    g.fillStyle = gr; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = .04;
+    g.beginPath(); g.moveTo(0, -.55); g.quadraticCurveTo(.08, .2, 0, .9); g.stroke();
+    return s;
+  };
+  const SPR = COLS.map(([a, b]) => [sprite(a, b, false), sprite(a, b, true)]);
+  const LAYERS = [.45, .75, 1.1];
+  let W = 0, H = 0, P = [], B = [], S = [], max = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const mk = (top) => {
+    const z = LAYERS[Math.random() * 3 | 0];
+    return { x: rnd(-20, W + 20), y: top ? rnd(-H, H) : rnd(-60, -20), z, s: rnd(7, 11) * z, vy: rnd(.45, .8) * (.5 + z), ph: rnd(0, 6.28), fl: rnd(0, 6.28), vf: rnd(.02, .05), rot: rnd(0, 6.28), vr: rnd(-.02, .02), c: Math.random() * 3 | 0 };
+  };
+  const size = () => {
+    const r = DPR;
+    W = innerWidth; H = innerHeight;
+    cv.width = W * r; cv.height = H * r;
+    cx.setTransform(r, 0, 0, r, 0, 0);
+    max = Math.round(Math.min(30, W / 16));
+    while (P.length < max) P.push(mk(true));
+    P.length = max;
+    S = Array.from({ length: 10 }, () => ({ x: rnd(0, W), y: rnd(0, H), ph: rnd(0, 6.28), sp: rnd(.002, .004), s: rnd(2, 4) }));
+  };
+  size();
+  addEventListener('resize', size);
+  const draw = (p, k) => {
+    const flip = Math.cos(p.fl);
+    const img = SPR[p.c][flip < 0 ? 1 : 0];
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    const r = DPR;
+    cx.setTransform(r, 0, 0, r, 0, 0);
+    cx.translate(p.x, p.y); cx.rotate(p.rot);
+    cx.scale(Math.max(.12, Math.abs(flip)), 1);
+    cx.globalAlpha = (p.a ?? 1) * (.45 + .45 * p.z);
+    cx.drawImage(img, -p.s, -p.s, p.s * 2, p.s * 2);
+  };
+  let last = performance.now(), frames = 0, acc = 0, checked = false, t0 = 0;
+  const tick = now => {
+    let dt = Math.min(now - last, 50); last = now;
+    const k = dt / 16.67;
+    if (!checked) { frames++; acc += dt; if (frames === 60) { checked = true; if (acc / 60 > 24) { max = Math.round(max / 2); P.length = max; } } }
+    t0 += dt;
+    const wind = Math.sin(t0 * .00031) * .7 + Math.sin(t0 * .0011 + 1) * .35;
+    const r = DPR;
+    cx.setTransform(r, 0, 0, r, 0, 0);
+    cx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.ph += .013 * k; p.fl += p.vf * k; p.rot += p.vr * k;
+      p.y += p.vy * k; p.x += (wind * p.z + Math.sin(p.ph) * .6) * k;
+      if (p.y > H + 30 || p.x < -60 || p.x > W + 60) Object.assign(p, mk(false));
+      draw(p, k);
+    }
+    for (let i = B.length - 1; i >= 0; i--) {
+      const p = B[i];
+      p.vx *= .985; p.vyb = p.vyb * .985 + .06 * k;
+      p.x += (p.vx + wind * .3) * k; p.y += p.vyb * k;
+      p.fl += p.vf * 2 * k; p.rot += p.vr * 3 * k; p.a -= .004 * k;
+      if (p.a <= 0 || p.y > H + 40) { B.splice(i, 1); continue; }
+      draw(p, k);
+    }
+    cx.setTransform(r, 0, 0, r, 0, 0);
+    for (const s of S) {
+      const a = Math.max(0, Math.sin(t0 * s.sp + s.ph));
+      if (a < .05) { if (Math.random() < .01) { s.x = rnd(0, W); s.y = rnd(0, H); } continue; }
+      cx.globalAlpha = a * .9;
+      cx.fillStyle = '#fff';
+      cx.beginPath();
+      const z = s.s * (.6 + a * .6);
+      cx.moveTo(s.x, s.y - z); cx.lineTo(s.x + z * .25, s.y - z * .25); cx.lineTo(s.x + z, s.y); cx.lineTo(s.x + z * .25, s.y + z * .25);
+      cx.lineTo(s.x, s.y + z); cx.lineTo(s.x - z * .25, s.y + z * .25); cx.lineTo(s.x - z, s.y); cx.lineTo(s.x - z * .25, s.y - z * .25);
+      cx.fill();
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  return {
+    burst(x, y, n = 40, up = 1) {
+      for (let i = 0; i < n; i++) {
+        const a = rnd(0, 6.28), v = rnd(2, 7);
+        const p = mk(false);
+        Object.assign(p, { x, y, vx: Math.cos(a) * v, vyb: Math.sin(a) * v - 3 * up, a: 1, z: 1, s: rnd(7, 12) });
+        B.push(p);
+      }
+    }
+  };
+})();
+
+/* ---------- Handwriting reveal ---------- */
+const pen = $('#pen');
+function prepWrite(el) {
+  if (!MOTION || !window.SplitText) return (tl, at) => tl;
+  const st = new SplitText(el, { type: 'lines', linesClass: 'ln' });
+  G.set(st.lines, { clipPath: 'inset(0% 100% 0% 0%)' });
+  return (tl, at) => {
+    st.lines.forEach((ln, i) => {
+      tl.to(ln, {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: .7 + ln.textContent.length * .05,
+        ease: 'power1.inOut',
+        onStart: () => G.to(pen, { opacity: 1, scale: 1, duration: .2 }),
+        onUpdate() {
+          const r = ln.getBoundingClientRect(), p = this.progress();
+          G.set(pen, { x: r.left + r.width * (.08 + .84 * p), y: r.top + r.height * (.55 - Math.sin(p * 30) * .12), rotation: p * 360 });
+        }
+      }, i === 0 ? at : '>-0.08');
+    });
+    tl.to(pen, { opacity: 0, scale: .3, duration: .3 }, '>-0.1');
+    tl.add(() => st.revert());
+    return tl;
+  };
+}
+
+/* ---------- Envelope + stage timelines ---------- */
+const env = $('#env');
+let opened = false, openTl = null;
+const fontsReady = (document.fonts ? document.fonts.ready : Promise.resolve()).catch(() => {});
+
+if (MOTION) {
+  G.registerPlugin(ScrollTrigger);
+  if (window.SplitText) G.registerPlugin(SplitText);
+
+  // Idle: floating envelope, heartbeat seal, light sweep, blinking hint
+  const eb = $('#eb');
+  G.set(eb, { transformPerspective: 1000 });
+  const idle = [
+    G.to(eb, { y: -7, rotation: 1.2, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+    G.to('#seal', { scale: 1.08, duration: .35, ease: 'power2.out', yoyo: true, repeat: -1, repeatDelay: 1.1 }),
+    G.fromTo('#shine', { left: '-40%' }, { left: '120%', duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 1.8 }),
+    G.to('#tap', { opacity: .35, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1 })
+  ];
+  G.from(eb, { y: 40, opacity: 0, scale: .9, duration: 1, ease: 'back.out(1.6)' });
+  G.from('#to', { y: -16, opacity: 0, duration: .9, delay: .2, ease: 'power3.out' });
+
+  // Stage initial states (closed curtains, hidden scenery)
+  const foldsL = $$('.cur.l .fold'), foldsR = $$('.cur.r .fold');
+  const folds = [foldsL, foldsR];
+  G.set([...foldsL, ...foldsR], { x: 0, xPercent: 0, scaleX: 1.02 });
+  G.set('.cur.l', { scaleX: 1 });
+  G.set('.cur.r', { rotation: 0, scaleY: 1, scaleX: -1 });
+  G.set('.tie', { opacity: 0, scaleX: 0, transformOrigin: '0 50%' });
+  G.set('#val', { yPercent: -100 });
+  G.set('#rays', { opacity: 0 });
+  G.set('#rail', { y: 70, opacity: 0 });
+  G.set(['#pedL', '#pedR'], { y: 90, opacity: 0 });
+  G.set(['#bushL', '#bushR'], { scale: 0, transformOrigin: '50% 100%' });
+  G.set('.stage .rs', { scale: 0, transformOrigin: '50% 50%' });
+  G.set(['#kick', '.ht .sub', '.date > span', '.ht .lbl', '.ht .val2', '.ht .sch', '.ht .adr'], { opacity: 0, y: 18 });
+  G.set('.dd .bar', { scaleY: 0 });
+  G.set('#down', { opacity: 0, y: 10 });
+
+  let writeName = null;
+  const ready = fontsReady.then(() => { writeName = prepWrite($('#nm')); });
+
+  const stageTl = () => {
+    const tl = G.timeline();
+    // Curtains run alone first (transforms only), everything else follows
+    tl.to('#val', { yPercent: 0, duration: .8, ease: 'back.out(1.6)' }, 0)
+      .to('#rays', { opacity: .6, duration: 1.4, ease: 'power1.out' }, .2);
+    folds.forEach(fs => {
+      tl.to(fs, { xPercent: i => -i * 72, scaleX: .6, duration: 1.8, ease: 'power2.inOut', stagger: { each: .04, from: 'end' } }, .25);
+    });
+    tl.fromTo('.cur', { skewY: 0 }, { skewY: 1.2, duration: .4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 2.0)
+      .to('.tie', { opacity: 1, scaleX: 1, duration: .45, ease: 'back.out(2)' }, 2.0)
+      .to(['#pedL', '#pedR'], { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .1 }, 1.2)
+      .to('#rail', { y: 0, opacity: 1, duration: .9, ease: 'power3.out' }, 1.3)
+      .to(['#bushL', '#bushR'], { scale: 1, duration: .7, ease: 'back.out(1.8)', stagger: .08 }, 2.0)
+      .to('.stage .rs', { scale: 1, duration: .5, ease: 'back.out(2.5)', stagger: { each: .02, from: 'random' } }, 2.3)
+      .to('#kick', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' }, 1.4);
+    if (writeName) writeName(tl, 1.9);
+    tl.to('.ht .sub', { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, '>-0.6')
+      .to('.date > span', { opacity: 1, y: 0, duration: .7, ease: 'back.out(1.6)', stagger: .12 }, '<0.15')
+      .to('.dd .bar', { scaleY: 1, duration: .5, ease: 'power2.out' }, '<0.2')
+      .to(['.ht .lbl', '.ht .val2', '.ht .sch', '.ht .adr'], { opacity: 1, y: 0, duration: .6, ease: 'power3.out', stagger: .1 }, '<0.1')
+      .to('#down', { opacity: 1, y: 0, duration: .5 }, '>-0.1')
+      .add(() => {
+        G.to('#rays', { rotation: 5, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        G.to('#down', { y: 7, duration: .8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      });
+    return tl;
+  };
+
+  // The tap sequence
+  openTl = async () => {
+    await Promise.race([ready, new Promise(r => setTimeout(r, 800))]);
+    idle.forEach(t => t.kill());
+    const tl = G.timeline();
+    const flap = $('#flap'), letter = $('#letter');
+    const scaleUp = Math.min(1.9, innerWidth / letter.offsetWidth * 1.15);
+    tl.to('#tap', { opacity: 0, duration: .3 }, 0)
+      .to(eb, { scale: .95, y: 0, rotation: 0, duration: .18, ease: 'power2.in' }, 0)
+      .to(eb, { scale: 1, duration: .5, ease: 'elastic.out(1,.5)' }, .18)
+      .to('#seal', { scale: 1.35, duration: .15, ease: 'power2.out' }, .1)
+      .to('#seal', { y: 140, x: 30, rotation: 140, opacity: 0, scale: .6, duration: .8, ease: 'power2.in' }, .25)
+      .to(flap, { rotationX: 180, duration: .85, ease: 'power2.inOut' }, .35)
+      .set(flap, { zIndex: 1 }, .78)
+      .to(letter, { yPercent: -62, duration: .8, ease: 'back.out(1.7)' }, 1.0)
+      .to('#to', { y: -40, opacity: 0, duration: .6, ease: 'power2.in' }, 1.1)
+      .add(() => {
+        const r = letter.getBoundingClientRect();
+        petals.burst(r.left + r.width / 2, r.top + r.height / 3, 36);
+      }, 1.25)
+      .to(['.eb .back', '.eb .front', flap], { y: 260, opacity: 0, rotation: () => G.utils.random(-12, 12), duration: .9, ease: 'power3.in' }, 1.85)
+      .to(letter, { yPercent: -20, scale: scaleUp, duration: 1, ease: 'power3.inOut' }, 1.9)
+      .add(() => env.classList.add('hole'), 2.3)
+      .fromTo(env, { '--r': '0px' }, { '--r': Math.hypot(innerWidth, innerHeight) * .6 + 'px', duration: .9, ease: 'power2.in' }, 2.3)
+      .add(() => { env.remove(); document.body.classList.remove('locked'); }, 3.2)
+      .add(stageTl(), 3.25);
+    return tl;
+  };
+
+  /* ---------- Scroll scenes ---------- */
+  const once = (trigger, fn, start = 'top 80%') => ScrollTrigger.create({ trigger, start, once: true, onEnter: fn });
+  fontsReady.then(() => {
+    $$('h2.s').forEach(h => {
+      const w = prepWrite(h);
+      once(h, () => w(G.timeline(), 0), 'top 85%');
+    });
+    const wb = prepWrite($('#bye'));
+    once('#bye', () => wb(G.timeline(), 0), 'top 90%');
+    ScrollTrigger.refresh();
+  });
+
+  const laces = ['#laceC', '#laceL'];
+  G.set(laces, { clipPath: 'inset(50% 50% 50% 50%)', scale: .92 });
+  laces.forEach(l => once(l, () => {
+    G.to(l, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.1, ease: 'expo.out', clearProps: 'clipPath' });
+    G.from(l + ' .pan > *', { y: 16, opacity: 0, duration: .7, ease: 'power3.out', stagger: .08, delay: .35 });
+  }));
+
+  G.set('#cap', { x: 90, y: -120, rotation: -60, opacity: 0 });
+  once('#laceC', () => {
+    G.to('#cap', { x: 0, y: 0, rotation: 12, opacity: 1, duration: 1.2, delay: .4, ease: 'back.out(1.4)' });
+    G.fromTo('#tassel', { rotation: 25 }, { rotation: -10, svgOrigin: '96 50', duration: 1.6, delay: 1.2, ease: 'elastic.out(1.2,.25)' });
+    G.to('#tassel', { rotation: 8, svgOrigin: '96 50', duration: 1.8, delay: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  });
+
+  G.set('#frame', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 26px 26px)' });
+  G.set('#garland .lf, #garland .rs', { scale: 0, transformOrigin: '50% 50%' });
+  G.set('#quote', { opacity: 0, y: 20 });
+  once('#frame', () => {
+    G.to('#frame', { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 26px 26px)', duration: 1.4, ease: 'expo.out', clearProps: 'clipPath' });
+    G.from('#frame .ph0', { scale: 1.2, opacity: 0, duration: 1.4, ease: 'power3.out' });
+    G.to('#garland .lf', { scale: 1, duration: .5, ease: 'back.out(2.5)', stagger: .008, delay: .6 });
+    G.to('#garland .rs', { scale: 1, duration: .6, ease: 'back.out(3)', stagger: .025, delay: .9 });
+    G.to('#quote', { opacity: 1, y: 0, duration: .9, delay: 1.2, ease: 'power3.out' });
+  }, 'top 75%');
+
+  G.set('#bq', { scale: 0, rotation: -25, transformOrigin: '50% 100%' });
+  once('#laceL', () => G.to('#bq', { scale: 1, rotation: 0, duration: .9, delay: .8, ease: 'back.out(2)' }));
+
+  G.set('#form .row', { opacity: 0, y: 24 });
+  once('#fc', () => G.to('#form .row', { opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .1 }));
+
+  G.to('.spk', { scale: .3, opacity: .2, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: { each: .4, from: 'random' } });
+
+  parallax = im => {
+    G.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#frame', start: 'top bottom', end: 'bottom top', scrub: true } });
+  };
+}
+
+function openCard() {
+  if (opened) return;
+  opened = true;
+  play();
+  if (openTl) { openTl(); return; }
+  env.classList.add('gone');
+  document.body.classList.remove('locked');
+  setTimeout(() => env.remove(), 700);
+}
+$('#eb').addEventListener('click', openCard);
+$('#down').addEventListener('click', () => $('#contact').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto' }));
+
+/* ---------- RSVP ---------- */
+const form = $('#form'), res = $('#res'), err = $('#err'), gf = $('#gf');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#rName').value.trim(), yes = $('#rYes').checked, no = $('#rNo').checked;
+  const shake = el => MOTION && G.fromTo(el, { x: -8 }, { x: 0, duration: .5, ease: 'elastic.out(1.5,.3)' });
+  if (!name) { err.textContent = 'Bạn nhập tên giúp mình nhé.'; $('#rName').focus(); shake('#rName'); return; }
+  if (!yes && !no) { err.textContent = 'Bạn chọn có đến hay không nhé.'; shake('.chs'); return; }
+  err.textContent = '';
+  $('#resT').textContent = yes ? `Cảm ơn ${name}! Hẹn gặp bạn vào ngày ấy nhé.` : `Cảm ơn ${name} đã báo cho mình. Mình sẽ nhớ bạn lắm!`;
+  const F = CONFIG.form;
+  if (F.url) {
+    const q = new URLSearchParams({ usp: 'pp_url' });
+    if (F.name) q.set('entry.' + F.name, name);
+    if (F.attend) q.set('entry.' + F.attend, yes ? 'Tất nhiên rồi!' : 'Mình bận mất rồi!');
+    if (F.msg) q.set('entry.' + F.msg, $('#rMsg').value.trim());
+    gf.href = F.url.split('?')[0] + '?' + q;
+    gf.hidden = false;
+    $('#resN').textContent = 'Bấm nút trên để mở Google Form, rồi bấm Gửi là xong.';
+  } else {
+    gf.hidden = true;
+    $('#resN').textContent = 'Bản demo: phản hồi chưa được gửi đi hay lưu lại.';
+  }
+  const r = $('#send').getBoundingClientRect();
+  form.hidden = true;
+  res.hidden = false;
+  if (MOTION) {
+    petals.burst(r.left + r.width / 2, r.top + r.height / 2, 50, 1.4);
+    G.fromTo('#heart', { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: .8, ease: 'back.out(3)' });
+    G.to('#heart', { scale: 1.12, duration: .3, ease: 'power2.out', yoyo: true, repeat: -1, repeatDelay: .9, delay: .9 });
+    G.from('#res > :not(#heart)', { y: 16, opacity: 0, duration: .6, ease: 'power3.out', stagger: .08, delay: .2 });
+  }
+});
+gf.addEventListener('click', () => setTimeout(() => form.reset(), 500));
+$('#again').addEventListener('click', () => { res.hidden = true; form.hidden = false; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
