@@ -54,16 +54,15 @@ section{padding:64px 22px;position:relative}
 .tap{position:relative;font:italic 600 18px var(--serif);color:#9a6a7a}
 
 /* ---------- Hero stage ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#f7d3de,#fdeef2 42%,#f6d2dc 78%,#f0bfcd);overflow:hidden;padding:0}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse 70% 45% at 50% 38%,rgba(255,240,244,.9),transparent 70%),linear-gradient(#e9a9bd,#f2c3d1 40%,#eab3c4 75%,#e3a1b6);overflow:hidden;padding:0}
 .rays{position:absolute;left:-50%;right:-50%;top:-10%;height:120%;transform-origin:50% 0;background:repeating-conic-gradient(from 150deg at 50% 0,rgba(255,255,255,.75) 0 2.5deg,transparent 2.5deg 8deg);-webkit-mask:radial-gradient(ellipse at 50% 0,#000 20%,transparent 65%);mask:radial-gradient(ellipse at 50% 0,#000 20%,transparent 65%);opacity:.6;will-change:transform,opacity}
-.cur{position:absolute;top:0;height:84%;width:51%;z-index:3;display:flex;will-change:transform}
+/* Sheer voile curtains: 2 translucent SVG layers per side, animated with transforms only */
+.cur{position:absolute;top:0;bottom:0;width:40%;z-index:1;pointer-events:none}
 .cur.l{left:0}
 .cur.r{right:0;transform:scaleX(-1)}
-.fold{flex:1 0 0;height:100%;transform-origin:0 0;transform:translateX(calc(var(--i) * -72%)) scaleX(.6);background:linear-gradient(90deg,#d97898 0,#ea9fb5 8%,#f1b2c3 22%,#fde4eb 46%,#f5c1cf 66%,#e48ea8 100%);position:relative;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.fold::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:16px;background:radial-gradient(circle at 50% 0,#fff 0 6px,transparent 6.5px) 0 0/16px 16px repeat-x}
-.tie{position:absolute;z-index:2;left:0;top:58%;width:34%;height:14px;border-radius:0 8px 8px 0;background:linear-gradient(#c45578,#9b3a5a);box-shadow:0 2px 4px rgba(0,0,0,.2)}
-.tie::after{content:"";position:absolute;right:-4px;top:6px;width:10px;height:34px;border-radius:3px 3px 6px 6px;background:repeating-linear-gradient(90deg,#c45578 0 2px,#e48aa5 2px 3px)}
-.val{position:absolute;top:0;left:0;right:0;height:48px;z-index:4;background:radial-gradient(circle at 50% 0,#e48aa5 0 19px,#f3b4c6 20px 21px,transparent 22px) 0 12px/42px 42px repeat-x,linear-gradient(#d9789a,#e48aa5) 0 0/100% 14px no-repeat;will-change:transform}
+.vl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform-origin:0 0;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.val{position:absolute;top:0;left:0;right:0;height:64px;z-index:4;pointer-events:none;will-change:transform}
+.val svg{display:block;width:100%;height:100%;overflow:visible}
 .ht{position:relative;z-index:2;padding:96px 16% 0;text-align:center;color:var(--deep)}
 .kick{font:italic 600 17px/1.4 var(--serif)}
 .nm{font:400 clamp(44px,12.5vw,62px)/1.15 var(--script);margin:6px 0 4px}
@@ -188,7 +187,7 @@ footer small{display:block;margin-top:22px;font:italic 500 14px var(--serif);opa
   <!-- Fairy-tale stage -->
   <section class="hero" id="top">
     <div class="rays" id="rays"></div>
-    <div class="cur l"><i class="tie"></i></div><div class="cur r"><i class="tie"></i></div>
+    <div class="cur l"></div><div class="cur r"></div>
     <div class="val" id="val"></div>
     <div class="ht">
       <p class="kick" id="kick">Trân trọng kính mời bạn đến dự lễ tốt nghiệp của</p>
@@ -376,9 +375,38 @@ guest();
 addEventListener('hashchange', guest);
 
 /* ---------- Drawing: curtains, balusters, pedestals, roses ---------- */
-$$('.cur').forEach(c => {
-  c.insertAdjacentHTML('afterbegin', Array.from({ length: 8 }, (_, i) => `<span class="fold" style="--i:${i}"></span>`).join(''));
+// One voile layer: drape shape (gathered at the waist, flaring at the hem), soft vertical pleats, brighter rod and hem.
+function voile(id, waist, hem, folds, seed) {
+  let r = seed, stops = '';
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let j = 0; j <= folds * 2; j++) {
+    const crest = j % 2 === 0;
+    const a = crest ? .72 + rnd() * .23 : .16 + rnd() * .12;
+    stops += `<stop offset="${(j / (folds * 2)).toFixed(3)}" stop-color="${crest ? '#fff' : '#f6dbe4'}" stop-opacity="${a.toFixed(2)}"/>`;
+  }
+  const curve = `C93 70 ${waist - 6} 140 ${waist} 190C${waist + 3} 235 ${hem - 12} 272 ${hem} 302`;
+  const edge = `M100 -2${curve}`;
+  return `<svg class="vl" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="${id}p">${stops}</linearGradient>
+<linearGradient id="${id}v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#fff" stop-opacity=".8"/><stop offset=".55" stop-color="#fff" stop-opacity=".62"/><stop offset=".92" stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="${id}m" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="320"><rect x="-10" y="-10" width="120" height="320" fill="url(#${id}v)"/></mask></defs>
+<g mask="url(#${id}m)"><path d="M0 -2H100${curve}H0Z" fill="url(#${id}p)"/></g>
+<path d="${edge}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+$$('.cur').forEach((c, s) => {
+  c.innerHTML = voile('vb' + s, 50, 84, 9, 11 + s) + voile('vf' + s, 30, 64, 7, 37 + s);
 });
+// Sheer swag valance across the top
+{
+  let sw = '', sw2 = '', ro = '';
+  for (let k = 0; k < 4; k++) {
+    const a = k * 100, b = a + 100;
+    sw += `M${a} 0Q${a + 50} 62 ${b} 0Z`;
+    sw2 += `M${a - 50} 0Q${a} 40 ${a + 50} 0Z`;
+    ro += `<circle cx="${a}" cy="6" r="6" fill="#f2a9bf"/><circle cx="${a}" cy="6" r="3" fill="#fde3ea"/>`;
+  }
+  $('#val').innerHTML = `<svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="${sw2}M350 0Q400 40 450 0Z" fill="#fff" fill-opacity=".38"/><path d="${sw}" fill="#fff" fill-opacity=".55"/><path d="${sw.replace(/Z/g, '')}" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".9" vector-effect="non-scaling-stroke"/><rect width="400" height="4" fill="#fff" fill-opacity=".9"/>${ro}<circle cx="400" cy="6" r="6" fill="#f2a9bf"/></svg>`;
+}
 const leafC = ['#5f8a4e', '#77a061', '#4f7a42'];
 function bush(cx, cy, R, n, flat) {
   let lv = '', rs = '';
@@ -616,12 +644,10 @@ if (MOTION) {
   G.from('#to', { y: -16, opacity: 0, duration: .9, delay: .2, ease: 'power3.out' });
 
   // Stage initial states (closed curtains, hidden scenery)
-  const foldsL = $$('.cur.l .fold'), foldsR = $$('.cur.r .fold');
-  const folds = [foldsL, foldsR];
-  G.set([...foldsL, ...foldsR], { x: 0, xPercent: 0, scaleX: 1.02 });
-  G.set('.cur.l', { scaleX: 1 });
-  G.set('.cur.r', { rotation: 0, scaleY: 1, scaleX: -1 });
-  G.set('.tie', { opacity: 0, scaleX: 0, transformOrigin: '0 50%' });
+  // Closed: each voile layer spread wide (overlapping past the middle); open = scale 1 (drape gathered at the side)
+  const vB = $$('.cur .vl:first-child'), vF = $$('.cur .vl:last-child');
+  G.set(vB, { scaleX: 2.6, skewX: 0, transformOrigin: '0 0' });
+  G.set(vF, { scaleX: 4.2, skewX: 0, transformOrigin: '0 0' });
   G.set('#val', { yPercent: -100 });
   G.set('#rays', { opacity: 0 });
   G.set('#rail', { y: 70, opacity: 0 });
@@ -640,11 +666,16 @@ if (MOTION) {
     // Curtains run alone first (transforms only), everything else follows
     tl.to('#val', { yPercent: 0, duration: .8, ease: 'back.out(1.6)' }, 0)
       .to('#rays', { opacity: .6, duration: 1.4, ease: 'power1.out' }, .2);
-    folds.forEach(fs => {
-      tl.to(fs, { xPercent: i => -i * 72, scaleX: .6, duration: 1.8, ease: 'power2.inOut', stagger: { each: .04, from: 'end' } }, .25);
-    });
-    tl.fromTo('.cur', { skewY: 0 }, { skewY: 1.2, duration: .4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 2.0)
-      .to('.tie', { opacity: 1, scaleX: 1, duration: .45, ease: 'back.out(2)' }, 2.0)
+    // Voile drifts apart: back layer first, front layer follows; a light billow (skew) as it travels
+    tl.to(vB, { scaleX: 1, duration: 2.4, ease: 'power2.inOut' }, .2)
+      .to(vF, { scaleX: 1, duration: 2.4, ease: 'power2.inOut' }, .4)
+      .to(vB, { skewX: -4, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, .2)
+      .to(vF, { skewX: 5, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, .4)
+      .add(() => {
+        // gentle breeze afterwards
+        vB.forEach((v, i) => G.to(v, { skewX: -1.6, scaleX: 1.05, duration: 3.6 + i * .5, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+        vF.forEach((v, i) => G.to(v, { skewX: 2.2, scaleX: 1.08, duration: 2.9 + i * .6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: .3 }));
+      }, 2.8)
       .to(['#pedL', '#pedR'], { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .1 }, 1.2)
       .to('#rail', { y: 0, opacity: 1, duration: .9, ease: 'power3.out' }, 1.3)
       .to(['#bushL', '#bushR'], { scale: 1, duration: .7, ease: 'back.out(1.8)', stagger: .08 }, 2.0)
