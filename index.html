@@ -13,6 +13,7 @@
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);font:500 18px/1.55 var(--serif);overflow-x:clip;background:#f3e4e8 radial-gradient(circle at 20px 20px,#ecd3db 2px,transparent 2.5px) 0 0/40px 40px}
 body.locked{overflow:hidden}
+body.hide-stage main{visibility:hidden;pointer-events:none}
 main{max-width:480px;margin:0 auto;background:#fff;box-shadow:0 0 60px rgba(155,58,90,.18);overflow:hidden}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
@@ -38,12 +39,12 @@ section{padding:64px 22px;position:relative}
 #prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:linear-gradient(90deg,#f2a5bc,#c25a78,#e2b453);transform-origin:0 50%;transform:scaleX(0);pointer-events:none;opacity:.92}
 
 /* Prevent FOUT on envelope screen (no CSS transition on #env or children so GSAP owns transform/opacity cleanly) */
-#env{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;background:radial-gradient(ellipse 80% 60% at 50% 42%,#fffafb 0,#fbeef2 45%,#f3d9e1 100%);will-change:transform,opacity}
+#env{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:26px;padding:24px;background:radial-gradient(ellipse 80% 60% at 50% 42%,#fffafb 0,#fbeef2 45%,#f3d9e1 100%);will-change:transform,opacity;isolation:isolate}
 body.fonts-loading #env>*{visibility:hidden}
 #env::after{content:"";position:absolute;inset:14px;pointer-events:none;border:1px solid rgba(201,121,143,.35);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.6),inset 0 0 0 5px rgba(201,121,143,.18)}
 #env.gone{opacity:0;pointer-events:none;transition:opacity .6s}
 #to{position:relative;font:italic 600 22px var(--serif);color:var(--deep);text-align:center}
-.eb{position:relative;width:min(84vw,340px);aspect-ratio:10/7;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;will-change:transform,opacity}
+.eb{position:relative;width:min(84vw,340px);aspect-ratio:10/7;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;will-change:transform,opacity;isolation:isolate}
 .eb>*{position:absolute}
 .back{inset:0;background:linear-gradient(#e2a0b3,#eab2c2);border-radius:8px;box-shadow:0 18px 40px rgba(155,58,90,.22),0 2px 6px rgba(155,58,90,.12);will-change:transform,opacity}
 .letter{left:6%;right:6%;top:6%;height:84%;z-index:2;background:#fffdfd linear-gradient(#fff,#fdf3f6);border-radius:4px;padding:9% 6% 0;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.1);will-change:transform,opacity}
@@ -169,7 +170,7 @@ footer small{display:block;margin-top:22px;font:italic 600 15px var(--serif);let
 @keyframes musicRing{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.42);opacity:0}}
 </style>
 </head>
-<body class="locked fonts-loading">
+<body class="locked fonts-loading hide-stage">
 <div id="prog" aria-hidden="true"></div>
 
 <!-- Shared shapes -->
@@ -881,9 +882,9 @@ if (MOTION) {
       .add(() => petals.burst(bx, by, 14, .85), .95)
       .to(['.eb .back', '.eb .front', flap], { y: 120, opacity: 0, duration: .5, ease: 'power2.in' }, 1.42)
       .to(letter, { yPercent: -12, scale: 1.1, duration: .55, ease: 'power2.inOut' }, 1.42)
+      .add(() => document.body.classList.remove('hide-stage'), 1.76)
       .to(env, { opacity: 0, duration: .45, ease: 'power2.inOut' }, 1.8)
-      .add(() => { env.remove(); document.body.classList.remove('locked'); }, 2.28)
-      .add(stageTl(), 2.3);
+      .add(() => { env.remove(); document.body.classList.remove('locked', 'hide-stage'); stageTl(); }, 2.28);
     return tl;
   };
 
@@ -984,7 +985,7 @@ function openCard() {
   play();
   if (openTl) { openTl(); return; }
   env.classList.add('gone');
-  document.body.classList.remove('locked');
+  document.body.classList.remove('locked', 'hide-stage');
   setTimeout(() => env.remove(), 700);
 }
 $('#eb').addEventListener('click', openCard);
