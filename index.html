@@ -364,7 +364,7 @@ const EMBED = {
 };
 const CONFIG = {
   name: 'Bạn thân mến',
-  sub: 'đến dự kỷ yếu của bọn ún hảy',
+  sub: 'đến dự kỷ yếu của Khánh Phượng',
   school: 'Trường PTDT Nội Trú Hà Nội',
   address: '105, thôn Đồng Tiến, xã Suối Hai, TP Hà Nội',
   date: '2027-01-09',           // năm-tháng-ngày
@@ -472,7 +472,7 @@ if (icsBtn) {
       `DTSTAMP:${fmt(new Date())}`,
       `DTSTART:${fmt(startDt)}`,
       `DTEND:${fmt(endDt)}`,
-      `SUMMARY:${esc('Kỷ yếu của bọn ún hảy')}`,
+      `SUMMARY:${esc('Kỷ yếu của Khánh Phượng')}`,
       `LOCATION:${esc(CONFIG.school + ', ' + CONFIG.address)}`,
       `DESCRIPTION:${esc(CONFIG.message)}`,
       'END:VEVENT',
